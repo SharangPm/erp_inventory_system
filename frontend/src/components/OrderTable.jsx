@@ -1,0 +1,6 @@
+const statusClass = (status) => status.toLowerCase();
+
+export default function OrderTable({ orders, onStatusChange }) {
+  if (!orders.length) return <div className="empty-state"><span>□</span><h3>No orders yet</h3><p>Orders created here will automatically update inventory.</p></div>;
+  return <div className="table-wrap"><table><thead><tr><th>Customer</th><th>Items</th><th>Value</th><th>Status</th><th>Created</th></tr></thead><tbody>{orders.map((order) => <tr key={order._id}><td><strong>{order.customerName}</strong><small>#{order._id.slice(-6).toUpperCase()}</small></td><td>{order.items.map((item) => <span className="item-chip" key={`${order._id}-${item.product}`}>{item.name} × {item.quantity}</span>)}</td><td><strong>₹{Number(order.totalAmount).toLocaleString('en-IN')}</strong></td><td><select className={`order-status ${statusClass(order.status)}`} value={order.status} onChange={(event) => onStatusChange(order._id, event.target.value)}>{['Pending', 'Confirmed', 'Completed', 'Cancelled'].map((status) => <option key={status}>{status}</option>)}</select></td><td>{new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</td></tr>)}</tbody></table></div>;
+}
