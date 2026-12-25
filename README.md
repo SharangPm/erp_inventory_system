@@ -555,3 +555,5 @@ React + Node.js + Express + MongoDB
 ## Live demo (Vercel)
 
 Deployed on Vercel with a zero-setup seeded demo API (`api/index.js`, in-memory/ephemeral) so login, products, stock, orders and sync work without MongoDB/ERPNext. Demo login: `demo@demo.com` / `Demo123!`. For persistent data, run the Express/MongoDB backend in `backend/` and set `VITE_API_URL` (and optionally `VITE_SOCKET_URL`).
+
+Live: https://erp-inventory-system-zeta.vercel.app
